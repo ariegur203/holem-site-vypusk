@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: vypusk
-  cancel-in-progress: false
+  cancel-in-progress: true # новый выпуск снимает прежний, который ещё ждёт кнопки: одна ссылка, один текст
 jobs:
   chto-menyaetsya:
     name: Что меняется
