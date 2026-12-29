@@ -1,0 +1,24 @@
+name: Сверка живого сайта
+# Без ключа и без выпуска: сравнивает holem-app.com с папкой site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['proverit-zhivoy.py', '.github/workflows/zhivoy.yml']
+permissions:
+  contents: read
+jobs:
+  sverka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Живой сайт совпадает с папкой site
+        run: python3 proverit-zhivoy.py site https://holem-app.com
+      - name: Адреса и заголовки
+        run: |
+          for u in https://holem-app.com/ https://www.holem-app.com/ https://app.holem-app.com/ https://holem-site.pages.dev/he/; do
+            curl -sS -o /dev/null -w "%{http_code} %{redirect_url} $u\n" --max-time 30 "$u"
+          done

@@ -58,4 +58,5 @@ jobs:
       - name: Живой сайт отдаёт новую версию
         run: python3 proverit-zhivoy.py site https://holem-app.com
       - name: Приложение отвечает
+        if: ${{ !cancelled() }}
         run: curl -sS -o /dev/null -w 'app.holem-app.com %{http_code}\n' --max-time 30 https://app.holem-app.com/

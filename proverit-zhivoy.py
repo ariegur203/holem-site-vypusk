@@ -19,7 +19,10 @@ def bad():
         try: live=get(url)
         except Exception as e: out.append(f'{url}: {e}'); continue
         mine=f.read_bytes()
-        if (text(live)!=text(mine)) if page else (live!=mine): out.append(f'{url}: отличается')
+        # Cloudflare дописывает свой раздел перед нашим robots.txt, поэтому наши строки должны стоять в конце
+        if n=='/robots.txt': same=live.strip().endswith(mine.strip())
+        else: same=text(live)==text(mine) if page else live==mine
+        if not same: out.append(f'{url}: отличается')
     return out
 for i in range(6):
     b=bad()
